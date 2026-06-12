@@ -1,0 +1,29 @@
+# 小鹅通开放平台凭证(在「小鹅云控制台 → 应用管理」获取)
+auth:
+  app_id: "你的店铺业务ID"
+  client_id: "应用唯一标识"
+  secret_key: "应用凭证秘钥"
+  # 注意:获取 token 要求请求 IP 在白名单内,需在控制台配置本机/服务器出口 IP
+
+# 采集目标
+targets:
+  # 方式A:按课程/专栏采集(推荐)。填专栏ID,程序自动展开其下所有小节
+  columns:
+    - column_id: "专栏或大专栏ID"
+      name: "示例课程"
+  # 方式B:按训练营营期采集
+  camps:
+    - term_id: "营期ID"
+      name: "示例训练营"
+
+# 限流(留足余量,官方上限见 docs/api-reference.md)
+rate_limit:
+  requests_per_second: 50      # 资源学习记录接口上限 10秒3000次
+  retry_max_attempts: 5
+  retry_backoff_seconds: 2
+
+# 输出
+output:
+  excel_dir: "output"
+  db_path: "data/xiaoe.db"
+  incremental: true            # 只拉 last_learn_time 比上次新的记录

@@ -1,0 +1,23 @@
+# 凭证与配置
+config.yaml
+
+# 运行产物
+data/
+output/
+logs/
+*.db
+*.sqlite
+token_cache.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# 编辑器/系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
